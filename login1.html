@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MDAR Cleaning Service - User Login</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, sans-serif;
+}
+
+body{
+  background:#f4f6f8;
+  color:#333;
+}
+
+/* LOGIN SECTION */
+
+#login{
+  padding:80px;
+  text-align:center;
+}
+
+#login h2{
+  margin-bottom:30px;
+}
+
+#login input{
+  width:250px;
+  padding:10px;
+  margin:10px;
+  border:1px solid #ccc;
+  border-radius:6px;
+}
+
+#login button{
+  padding:10px 25px;
+  background:#0f766e;
+  color:white;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+#login button:hover{
+  background:#14b8a6;
+}
+
+</style>
+</head>
+
+<body>
+
+<section id="login">
+
+<h2>User Login</h2>
+
+<form id="loginForm">
+
+<input type="text" name="name" placeholder="Name" required><br>
+
+<input type="email" name="email" placeholder="Email" required><br>
+
+<input type="text" name="phone" placeholder="Phone" required><br>
+
+<input type="password" name="password" placeholder="Password" required><br>
+
+<button type="submit">Register</button>
+
+</form>
+
+<script>
+
+const scriptURL = "https://script.google.com/macros/s/AKfycbxoeHZ1b8ipP0HTj38-oxapiNP3IlAio4LQN28EezsB9nGrumsTBZwJzftWCo3n7QDzhg/exec"
+const form = document.getElementById("loginForm")
+
+form.addEventListener("submit", e => {
+
+e.preventDefault()
+
+fetch(scriptURL, {
+method: "POST",
+body: new FormData(form)
+})
+.then(response => {
+alert("User Registered Successfully")
+form.reset()
+})
+.catch(error => {
+alert("Submission Failed")
+})
+
+})
+
+</script>
+</body>
+</html>
